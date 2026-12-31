@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-12-31">
-<meta name="description" content="Three friends, two knives and one cake. A walk through a house full of oddly numbered rooms proves that there is always a way to cut it without envy.">
+<meta name="description" content="An explainer on the extension to this simple method of envy-free division.">
 
-<title>How can a triangle tell us where to cut a cake?</title>
+<title>I’ll cut, you choose; envy-free cake cutting</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -164,6 +164,11 @@ div.csl-indent {
   <li><a href="#from-nearly-to-exactly" id="toc-from-nearly-to-exactly" class="nav-link" data-scroll-target="#from-nearly-to-exactly">From nearly to exactly</a></li>
   <li><a href="#serve-the-cake" id="toc-serve-the-cake" class="nav-link" data-scroll-target="#serve-the-cake">Serve the cake</a></li>
   </ul></li>
+  <li><a href="#more-friends-stranger-tastes" id="toc-more-friends-stranger-tastes" class="nav-link" data-scroll-target="#more-friends-stranger-tastes">More friends, stranger tastes</a>
+  <ul class="collapse">
+  <li><a href="#any-number-of-people" id="toc-any-number-of-people" class="nav-link" data-scroll-target="#any-number-of-people">Any number of people</a></li>
+  <li><a href="#any-preferences" id="toc-any-preferences" class="nav-link" data-scroll-target="#any-preferences">Any preferences?</a></li>
+  </ul></li>
   <li><a href="#one-last-triangle" id="toc-one-last-triangle" class="nav-link" data-scroll-target="#one-last-triangle">One last triangle</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
@@ -178,7 +183,7 @@ div.csl-indent {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">How can a triangle tell us where to cut a cake?</h1>
+<h1 class="title">I’ll cut, you choose; envy-free cake cutting</h1>
   <div class="quarto-categories">
     <div class="quarto-category">maths</div>
     <div class="quarto-category">fair division</div>
@@ -188,7 +193,7 @@ div.csl-indent {
 
 <div>
   <div class="description">
-    Three friends, two knives and one cake. A walk through a house full of oddly numbered rooms proves that there is always a way to cut it without envy.
+    An explainer on the extension to this simple method of envy-free division.
   </div>
 </div>
 
@@ -211,9 +216,9 @@ div.csl-indent {
 </header>
 
 
-<p>I have always found one of the most satisfying pieces of practical mathematics to be “I’ll cut, you choose”, when it comes to sharing food between two people. This simple trick forces the cutter to make the pieces equal in their own eyes, so that neither person can logically be dissatisfied.</p>
+<p>I have always found one of the most satisfying pieces of practical mathematics to be “I’ll cut, you choose” when it comes to sharing food between two people. This simple trick forces the cutter to make the pieces equal in their own eyes, so that neither person can claim to be dissatisfied.</p>
 <p>It turns out that the principle can be extended not just to more people, but also to different preferences, such as for a cake with toppings. In this blog post we visualise a nice exposition of this idea and explain the proof behind it.</p>
-<p>Here is the puzzle. Three friends all want the chocolate end of a cake. Can we make two cuts so that each friend is happy to keep the piece they receive?</p>
+<p>We consider the following scenario: All three friends ideally want the chocolate end of a cake but will accept a larger piece of the vanilla to compensate. Can we make two cuts so that each friend is happy to keep the piece they receive?</p>
 <p>The cake is 12 cm long. The first 3 cm have chocolate icing and the rest is vanilla. Drag the knives and see what you think.</p>
 <div class="cake-figure" data-figure="puzzle">
 <p><img src="images/puzzle.svg" class="img-fluid" alt="A rectangular cake on a wooden board above a ruler from 0 to 12 cm. The first 3 cm have dark chocolate icing and the rest is vanilla. Two kitchen knives cut it at 3 cm and 7.5 cm, making pieces 1, 2 and 3 from left to right."></p>
@@ -221,15 +226,15 @@ div.csl-indent {
 <p>You can drag a knife by its blade or its handle, use the arrow keys, or type a position.</p>
 </div>
 </div>
-<p>If everyone grabs for the same piece, the cuts were no good. We want a division where each person values their own piece at least as highly as either of the others. That is called an <strong>envy-free</strong> division. Ties count: if you like two pieces equally and get one of them, you have nothing to envy.</p>
-<p>You could hunt for good cuts by trial and error. But how would you know that some exist, for <em>any</em> three friends, however odd their tastes? The proof below was worked out by Forest Simmons and written up in a lovely paper by Francis Su <span class="citation" data-cites="Rental-Harmony">(<a href="#ref-Rental-Harmony" role="doc-biblioref">Su 1999</a>)</span>. It uses a triangle, a lot of doors, and the difference between odd and even numbers.</p>
+<p>If everyone only wants the same piece the cuts were no good. We want a division where each person values their own piece at least as highly as either of the others. That is called an <strong>envy-free</strong> division. Ties count: if you like two pieces equally and get one of them, you have nothing to envy.</p>
+<p>You could hunt for good cuts by trial and error. But how would you know that some exist, for <em>any</em> three friends, however odd their tastes? The proof below was worked out by Forest Simmons and written up in a lovely paper by Francis Su <span class="citation" data-cites="Rental-Harmony">(<a href="#ref-Rental-Harmony" role="doc-biblioref">Su 1999</a>)</span>. <strong>Apologies we use two levels of abstraction</strong>: first we replace the cake with a triangle, then we replace the triangle with a house full of doors - if you grant this license the explanations within each abstraction are hopefully clear!</p>
 <section id="two-knives-one-point" class="level2">
 <h2 class="anchored" data-anchor-id="two-knives-one-point">Two knives, one point</h2>
 <p>Call the knife positions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>, measured in centimetres from the left. The three pieces then have widths</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mi>p</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mi>q</mi><mo>−</mo><mi>p</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mn>12</mn><mo>−</mo><mi>q</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
 x_1 = p, \qquad x_2 = q - p, \qquad x_3 = 12 - q,
 </annotation></semantics></math></p>
-<p>which always add up to 12. A set of three widths with a fixed total can be drawn as a single point in a triangle. At corner <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>1</mn></msub><annotation encoding="application/x-tex">V_1</annotation></semantics></math>, piece 1 is the entire cake. The closer the point is to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>1</mn></msub><annotation encoding="application/x-tex">V_1</annotation></semantics></math>, the bigger piece 1 becomes, and the same goes for the other two corners.</p>
+<p>which always add up to 12. We draw a triangle which represents the phase space of possible knife positions due to the constraints, a set of three widths with a fixed total can be drawn as a single point in this triangle. At corner <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>1</mn></msub><annotation encoding="application/x-tex">V_1</annotation></semantics></math> represents the knife being 12cm from the left, so piece 1 is the entire cake. The closer the point is to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>1</mn></msub><annotation encoding="application/x-tex">V_1</annotation></semantics></math>, the bigger piece 1 becomes, and the same goes for the other two corners.</p>
 <p>Move either knife and watch the dot. Then drag the dot and watch the knives. Before you press a button, try to <strong>predict what happens when the dot slides straight to the right</strong>.</p>
 <div class="cake-figure" data-figure="knives">
 <p><img src="images/knives.svg" class="img-fluid" alt="Left: the cake with knives at 4 and 8 cm, giving three pieces 4 cm wide. Right: an equilateral triangle with corners V1, V2 and V3 and a gold dot exactly in the middle."></p>
@@ -245,7 +250,7 @@ x_1 = p, \qquad x_2 = q - p, \qquad x_3 = 12 - q,
 <h2 class="anchored" data-anchor-id="ask-one-person-at-each-point">Ask one person at each point</h2>
 <p>There are infinitely many proposals, so let’s start with a sample. What happens if the knives can stop only every 2 cm?</p>
 <p>We get a grid of 28 dots. Each dot is a <strong>vertex</strong>, which is one sampled proposal. Three neighbouring dots make an <strong>elementary triangle</strong>, which is three proposals that differ only slightly.</p>
-<p>Now give each vertex two jobs. First, it has an <strong>owner</strong>. We hand the vertices to Alice, Betty and Charlie in a repeating pattern, so that every little triangle has one vertex belonging to each of them. Second, it has an <strong>answer</strong>. We show the owner that one proposal and ask, “Which piece would you like?” Then we write down 1, 2 or 3.</p>
+<p>Now give each vertex two jobs. First, it has an <strong>owner</strong> e.g.&nbsp;the “you choose” person. We hand the vertices to Alice, Betty and Charlie in a repeating pattern, so that every little triangle has one vertex belonging to each of them. Second, it has an <strong>answer</strong> e.g.&nbsp;the piece they would choose from the proposed division. We show the owner that one proposal and ask, “Which piece would you like?” Then we write down 1, 2 or 3.</p>
 <div class="cake-figure" data-figure="layers">
 <p><img src="images/layers.svg" class="img-fluid" alt="Three copies of the triangle with a grid of 28 vertices. The first shows bare dots. The second shows owners A, B and C in a repeating pattern, with circles, squares and diamonds. The third shows answers: 1s fill the lower left, 2s the lower right and 3s the top."></p>
 <div class="cake-caption">
@@ -301,7 +306,7 @@ F(t) = t + \min(t, 3)
 </tr>
 </tbody>
 </table>
-<p>It is tempting to say we’re done: Alice wants 1, Betty wants 2, Charlie wants 3. But they were asked about three <em>different</em> cakes. If we served Alice’s cut, at 4 and 8 cm, all three friends would want piece 1.</p>
+<p>It is tempting to say we’re done: Alice wants 1, Betty wants 2, Charlie wants 3. But this makes a fatal mistake: they were asked about three <em>different</em> divisions of the cake. If we served Alice’s cut, at 4 and 8 cm, all three friends would want piece 1.</p>
 <p>So a triangle like this is a near miss. Its three proposals are close together, but we need a single one. We’ll have to answer two questions:</p>
 <ol type="1">
 <li>Must there always be a triangle with answers 1, 2 and 3?</li>
@@ -311,15 +316,15 @@ F(t) = t + \min(t, 3)
 </section>
 <section id="what-happens-at-the-edges" class="level2">
 <h2 class="anchored" data-anchor-id="what-happens-at-the-edges">What happens at the edges</h2>
-<p>We need one fact about our friends: they are <strong>hungry</strong>. Anyone would prefer a piece with some cake to an empty one.</p>
+<p>We need one fact about our friends: they are <strong>hungry</strong>. Given the choice between no cake and some cake, they will always choose some cake.</p>
 <div class="cake-figure" data-figure="boundary">
 <p><img src="images/boundary.svg" class="img-fluid" alt="The triangle with answers shown around its boundary. The bottom side has only 1s and 2s, the right side only 2s and 3s, and the left side only 1s and 3s."></p>
 <div class="cake-caption">
 <p>Pick a side, look at the cake, and rule out one of the three answers.</p>
 </div>
 </div>
-<p>On the bottom side piece 3 is empty, so the only possible answers are 1 and 2. On the right side piece 1 is empty, leaving 2 and 3. On the left side piece 2 is empty, leaving 1 and 3. At a corner, one piece is the entire cake, so the answer is forced: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>1</mn></msub><annotation encoding="application/x-tex">V_1</annotation></semantics></math> says 1, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>2</mn></msub><annotation encoding="application/x-tex">V_2</annotation></semantics></math> says 2 and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>3</mn></msub><annotation encoding="application/x-tex">V_3</annotation></semantics></math> says 3.</p>
-<p>Inside the triangle, anything goes. Even so, these edge rules are enough for a remarkable fact.</p>
+<p>All divisions represented along the bottom side of the triangle involve piece 3 being non-existent, so the only choices are piece 1 and piece 2. On the right side piece 1 is non-existent, leaving 2 and 3. With hungry friends they will never all be satisfied with a division on the boundary of this triangle so our envy-free triangle must be inside.</p>
+<p>The inside of the triangle still provides an infinite number of possible divisions but the constraints we have on the edges are already enough to guarantee that there is at least one triangle with all three answers. This is a consequence of <strong>Sperner’s lemma</strong>, which we will explain next.</p>
 <div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -335,16 +340,16 @@ F(t) = t + \min(t, 3)
 </div>
 <section id="a-way-to-search" class="level3">
 <h3 class="anchored" data-anchor-id="a-way-to-search">A way to search</h3>
-<p>How could we prove it? We’re hunting for a little triangle with a 1, a 2 and a 3. Suppose we can already see a side marked 1 and 2. How much of our search is left?</p>
-<p>Just one corner. If it says 3, we’ve found our triangle. If it repeats 1 or 2, look at the other two sides. Exactly one of them has a 1 and a 2 again. That gives us somewhere to go next.</p>
-<p>So our rule will be: <em>move from triangle to triangle, crossing only sides marked 1 and 2.</em> There is nothing special about that pair, and by symmetry 1 and 3 or 2 and 3 would work too. We choose 1 and 2 because they give us two of the three labels we need, and because we know where to start looking. The bottom edge runs from a 1 to a 2, so somewhere along it the label has to change.</p>
+<p>How could we prove that there is always a triangle with all three labels?</p>
+<p>Suppose we can already see a side marked 1 and 2. There is only one corner remaining and if it says 3, we’ve found our triangle. If it repeats 1 or 2 we can look at the adjoining triangle with vertices 1 and 2 and again look for the missing 3 or repeat. If we keep moving from triangle to triangle, we will either find a 1–2–3 triangle or reach the edge of the big triangle. Reaching the edge would mean that this particular walk has failed, so we will need to show that at least one walk doesn’t end that way.</p>
+<p>So our rule will be: <em>move from triangle to triangle, crossing only sides marked 1 and 2.</em> There is nothing special about that pair, and by symmetry 1 and 3 or 2 and 3 would work too, but we choose 1 and 2 and search for the missing three. The bottom edge runs from a 1 to a 2, so somewhere along it the label has to change and we can start there.</p>
 <p>This is a search strategy that we chose. It puts no extra condition on what anybody likes.</p>
 </section>
 </section>
 <section id="a-house-full-of-doors" class="level2">
 <h2 class="anchored" data-anchor-id="a-house-full-of-doors">A house full of doors</h2>
 <div class="cake-break">
-<p>Let’s put the cake and knives aside for a moment. Keep the numbered triangle exactly where it is. Imagine you’re now looking down at a floor plan. Each little triangle is a room. We’ll put a door in every wall whose ends say 1 and 2. <strong>Can we walk to a room that has all three numbers?</strong></p>
+<p>At the risk of confusing matters let’s put the cake and knives aside for a moment and start thinking about rooms and doors. Keep the numbered triangle exactly where it is. Imagine you’re now looking down at a floor plan. Each little triangle is a room. We’ll put a door in every wall whose ends say 1 and 2. <strong>Can we walk to a room that has all three numbers?</strong></p>
 </div>
 <p>Start with one room. We’ve just come in through the door at the bottom, between a 1 and a 2. Choose the number in the third corner, then guess how many other doors there are.</p>
 <div class="cake-figure" data-figure="room">
@@ -392,8 +397,8 @@ F(t) = t + \min(t, 3)
 </div>
 <section id="why-the-walk-has-to-work" class="level3">
 <h3 class="anchored" data-anchor-id="why-the-walk-has-to-work">Why the walk has to work</h3>
-<p><strong>There is an odd number of ways in.</strong> An outside door needs a 1 and a 2 at its ends. The left side has no 2s and the right side has no 1s, so outside doors can only be on the bottom. Walk along the bottom from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>1</mn></msub><annotation encoding="application/x-tex">V_1</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>2</mn></msub><annotation encoding="application/x-tex">V_2</annotation></semantics></math>. You start at a 1 and finish at a 2, so the number of times the label switches must be odd. Each switch is a door.</p>
-<p><strong>You can’t get lost.</strong> Every room has zero, one or two doors, as we’ve just seen, so your path never branches. Could you go round in circles? To join your own trail you’d have to enter a room you’d already visited, and by a new door. That room would need a third door, which no room has. There are only finitely many rooms, so the walk must end.</p>
+<p><strong>There is an odd number of ways in.</strong> An outside door needs a 1 and a 2 at its ends. The left side has no 2s and the right side has no 1s, so outside doors can only be on the bottom. Walk along the bottom from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>1</mn></msub><annotation encoding="application/x-tex">V_1</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>2</mn></msub><annotation encoding="application/x-tex">V_2</annotation></semantics></math>. You start at a 1 and finish at a 2, so the number of times the label switches must be odd. Each time the label switches there is a door.</p>
+<p><strong>You can’t get lost.</strong> Every room has zero, one or two doors, as we’ve just seen, so your path never branches — a branch would need a third door so that after entering through one door you have a choice between two doors. This also means trails can not circle back on themselves — to re-join your own trail you must have entered by one door, left by another, and so again we’d need a third door. There are also only finitely many rooms, so the walk must end.</p>
 <p><strong>But it might end outside.</strong> A walk stops either in a room with 1, 2 and 3, or when you step through another outside door. The cake grid had only one outside door, so that couldn’t happen. Here is a separate house where it can.</p>
 <div class="cake-figure" data-figure="pairs">
 <p><img src="images/pairs.svg" class="img-fluid" alt="A smaller floor plan with nine rooms and three outside doors along the bottom. The path from the first door leads back outside through the second. The path from the third door ends in a room with corners 1, 2 and 3."></p>
@@ -441,13 +446,73 @@ F(t) = t + \min(t, 3)
 <p>That was easy because the friends agree about everything. If Betty can’t stand chocolate and Charlie only wants the icing at the far end, there may be no neat equation to solve. Look back through the proof, though, and you’ll see that we never needed them to agree, or even to have scores. Every little triangle had one vertex for each person, and each person answered only for themselves. All we asked was that they are hungry and that their tastes don’t jump.</p>
 </section>
 </section>
+<section id="more-friends-stranger-tastes" class="level2">
+<h2 class="anchored" data-anchor-id="more-friends-stranger-tastes">More friends, stranger tastes</h2>
+<p>Does this only work for three people? And how odd can their tastes be?</p>
+<section id="any-number-of-people" class="level3">
+<h3 class="anchored" data-anchor-id="any-number-of-people">Any number of people</h3>
+<p>The proof works for any number of friends, and each new friend adds a dimension. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> people we need <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math> knives, and the widths still add up to 12.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">People</th>
+<th style="text-align: center;">Knives</th>
+<th>Proposals and rooms</th>
+<th>Door marked</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td>Lines</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+<td>Triangles</td>
+<td>1, 2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+<td>Tetrahedra</td>
+<td>1, 2, 3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math></td>
+<td>Simplices</td>
+<td>1, 2, …, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>simplex</strong> is the same kind of shape in any number of dimensions.</p>
+<p>Take four people. The rooms are now little tetrahedra, and we walk through any triangular wall whose corners say 1, 2 and 3. If the fourth corner says 4, we’ve found our room. If it repeats a number, there is exactly one other door, so once again we never have to choose.</p>
+<p>We also need an odd number of ways in. An outside door has to be on the face where piece 4 is empty, because every other face is missing a 1, a 2 or a 3. On that face only pieces 1, 2 and 3 are chosen, so it is exactly the triangle we have just solved. Sperner’s lemma says it has an <em>odd</em> number of 1–2–3 triangles, and each of those is an outside door. The odd-beats-even argument then works as before.</p>
+<p>So three people give us four, four give us five, and so on for ever. This is a proof by <strong>induction</strong>. The limit argument carries over too, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">n!</annotation></semantics></math> ways to match people to pieces instead of six.</p>
+<p>One detail takes more care: every little room still needs one corner belonging to each person. The repeating pattern we used for triangles doesn’t carry over directly, but there is a standard way of cutting up the shape, called <em>barycentric subdivision</em>, that always allows it <span class="citation" data-cites="Rental-Harmony">(<a href="#ref-Rental-Harmony" role="doc-biblioref">Su 1999</a>)</span>.</p>
+</section>
+<section id="any-preferences" class="level3">
+<h3 class="anchored" data-anchor-id="any-preferences">Any preferences?</h3>
+<p>Almost. The friends don’t have to agree, have scores, or be able to explain themselves. Someone could love the icing, have a soft spot for the middle piece, or change their mind about one piece because of the size of another. We only used two rules, so what happens if we break them?</p>
+<p><strong>Tastes that jump.</strong> Suppose two people share the cake with one knife at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>. Both insist on the left piece if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> is at least 6 cm, and on the right piece otherwise. They always want the same piece, so no cut works. If they were instead happy with <em>either</em> piece at exactly 6 cm, that cut would be envy-free. This is why we needed the preference sets to be closed.</p>
+<p><strong>Friends who aren’t hungry.</strong> Suppose somebody might prefer an empty plate, perhaps because part of the cake is burnt. Our rule about the edges fails, and this proof fails with it. Surprisingly, an envy-free division is still guaranteed if the number of people is a prime power, such as 2, 3, 4, 5, 7, 8 or 9. For any other number, starting with 6, there are preferences for which no division works <span class="citation" data-cites="Envy-Free-Mapping-Degree">(<a href="#ref-Envy-Free-Mapping-Degree" role="doc-biblioref">Avvakumov and Karasev 2020</a>)</span>. Showing that takes much heavier machinery than walking through doors!</p>
+<p>So the answer is yes for any number of people, and for any tastes at all, as long as everyone is hungry and nobody’s tastes jump.</p>
+</section>
+</section>
 <section id="one-last-triangle" class="level2">
 <h2 class="anchored" data-anchor-id="one-last-triangle">One last triangle</h2>
 <p>Su’s paper starts from a different problem: three housemates want to split the rent on three unequal bedrooms. Replace widths with room prices that add up to a fixed total, and every point of the triangle becomes a way to share the rent. But now a zero means that a room is <em>free</em>, and a free room is one you’d be especially keen to take. The edge rule turns inside out. On the side where room 3 costs nothing, people choose 3, where before they never did. Sperner’s lemma doesn’t apply directly, so the proof in §7 of the paper <span class="citation" data-cites="Rental-Harmony">(<a href="#ref-Rental-Harmony" role="doc-biblioref">Su 1999</a>)</span> first swaps the roles of the triangle’s corners and sides. After that, we’re back to walking through doors.</p>
+<p>I first found out about this paper through the New York Times’s <a href="https://www.nytimes.com/interactive/2014/science/rent-division-calculator.html">rent division calculator</a>, where you can try it out on your own rent.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Envy-Free-Mapping-Degree" class="csl-entry" role="listitem">
+Avvakumov, Sergey, and Roman Karasev. 2020. <span>“Envy-Free Division Using Mapping Degree.”</span> <em>Mathematika</em> 67 (1): 36–53. <a href="https://doi.org/10.1112/mtk.12059">https://doi.org/10.1112/mtk.12059</a>.
+</div>
 <div id="ref-Rental-Harmony" class="csl-entry" role="listitem">
 Su, Francis Edward. 1999. <span>“Rental Harmony: <span class="nocase">Sperner’s</span> Lemma in Fair Division.”</span> <em>The American Mathematical Monthly</em> 106 (10): 930–42. <a href="https://doi.org/10.2307/2589747">https://doi.org/10.2307/2589747</a>.
 </div>
