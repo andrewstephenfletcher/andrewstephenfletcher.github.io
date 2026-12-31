@@ -10,8 +10,6 @@ project:
     - blog/posts/*/index.qmd
     - projects/index.qmd
     - projects/*/index.qmd
-    # Not ready yet: remove this line to publish it.
-    - "!projects/greggs-gravity-map/index.qmd"
 
 jupyter: python3
 
