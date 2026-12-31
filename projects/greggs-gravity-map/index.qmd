@@ -1,0 +1,456 @@
+---
+title: "The Gravity of Greggs"
+subtitle: "A map of London where every Greggs inflates space and every GAIL's is a black hole"
+date: 2026-10-16
+image: hero.webp
+aliases:
+  - /projects/greggs-gravity-map.html
+categories: [maps, physics, just for fun]
+resources:
+  - "*.json"
+  - bg/**
+code-copy: false
+---
+
+London has two kinds of bakery. There are about 230 Greggs, selling sausage rolls to everyone, and about 100 GAIL's, selling sourdough to the postcodes that can afford it. What would the city look like if each one bent space around it?
+
+This map puts a curved metric on London. Each Greggs is a source: space flows out of it and the land around it swells. Each GAIL's is a sink: space drains into it and its surroundings are crushed. Then it finds the flat map whose areas match that curved geometry.
+
+```{ojs}
+//| echo: false
+//| output: false
+data = FileAttachment("morph.json").json()
+toy = FileAttachment("toy.json").json()
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+// Tracks are delta-encoded per frame; rebuild absolute coordinates once.
+M = {
+  const dec = (tr) => {
+    let cur = Float32Array.from(tr[0]);
+    const out = [cur];
+    for (let k = 1; k < tr.length; k++) {
+      const nx = new Float32Array(cur.length), d = tr[k];
+      for (let j = 0; j < cur.length; j++) nx[j] = cur[j] + d[j];
+      out.push(cur = nx);
+    }
+    return out;
+  };
+  return {
+    boroughs: data.boroughs.map((b) => ({name: b.name, ratio: b.ratio, rings: b.rings.map(dec), label: dec(b.label)})),
+    thames: data.thames.map(dec), grat: data.graticule.map(dec),
+    landmarks: data.landmarks.map((l) => ({name: l.name, xy: dec(l.xy)})),
+    shops: dec(data.shops.xy),
+    shopInfo: data.shops.brand.map((brand, k) => ({k, brand, street: data.shops.street[k]}))
+      .sort((a, b) => (a.brand === "Gail's") - (b.brand === "Gail's")),
+    bg: d3.range(data.frames).map((k) => `bg/f${String(k).padStart(2, "0")}.webp`)
+  };
+}
+```
+
+```{ojs}
+//| echo: false
+// The map is built once; the cells below only move it. Geometry is in BNG (northing up),
+// so it sits in a y-flipped group; text and the background rasters are placed unflipped.
+hero = {
+  const [W, H] = data.view;
+  M.bg.forEach((s) => { new Image().src = s; });  // preload every background frame
+  const svg = d3.create("svg").attr("viewBox", [0, -H, W, H]).attr("class", "gm-map")
+    .attr("role", "img")
+    .attr("aria-label", "Interactive map of London morphing between its real shape and the Greggs/GAIL's gravity map");
+  const bg = [0, 1].map(() => svg.append("image").attr("x", 0).attr("y", -H)
+    .attr("width", W).attr("height", H).attr("preserveAspectRatio", "none"));
+  const g = svg.append("g").attr("transform", "scale(1,-1)");
+  const grat = g.append("g").attr("class", "gm-grat").selectAll("path").data(M.grat).join("path");
+  const thames = g.append("path").attr("class", "gm-thames").attr("fill-rule", "evenodd");
+
+  const wrap = html`<div class="gm-hero">
+    <div class="gm-title">London, with ds² = Ω²(<b>x</b>) (dx² + dy²)</div>
+    <div class="gm-key"><span class="gm-k-greggs"></span>Greggs — sources of space (${data.counts.greggs})<br>
+      <span class="gm-k-gails"></span>GAIL's — sinks / black holes (${data.counts.gails})</div>
+  </div>`;
+  const tip = d3.select(html`<div class="gm-tip" style="opacity:0"></div>`);
+  const show = (ev, text) => {
+    const box = wrap.getBoundingClientRect();
+    tip.style("opacity", 1).html(text)
+      .style("left", `${ev.clientX - box.left + 12}px`).style("top", `${ev.clientY - box.top + 12}px`);
+  };
+  const hide = () => tip.style("opacity", 0);
+
+  const boroughs = g.append("g").selectAll("path").data(M.boroughs).join("path")
+    .attr("class", "gm-borough").attr("fill-rule", "evenodd")
+    .on("mousemove", (ev, b) => show(ev, `<b>${b.name}</b><br>area ×${b.now.toFixed(2)}`))
+    .on("mouseleave", hide);
+  const shops = g.append("g").selectAll("circle").data(M.shopInfo).join("circle")
+    .attr("class", (s) => s.brand === "Greggs" ? "gm-greggs" : "gm-gails")
+    .attr("r", (s) => W / (s.brand === "Greggs" ? 230 : 250))
+    .on("mousemove", (ev, s) => show(ev, `<b>${s.brand === "Greggs" ? "Greggs" : "GAIL's"}</b>${s.street ? "<br>" + s.street : ""}`))
+    .on("mouseleave", hide);
+  const labels = svg.append("g").attr("class", "gm-labels").selectAll("text").data(M.boroughs).join("text")
+    .attr("font-size", W / 82).attr("stroke-width", W / 420)
+    .attr("text-anchor", "middle").attr("dominant-baseline", "middle")
+    .text((b) => b.name);
+  // Landmarks: a white diamond with an italic label, so non-Londoners can place things.
+  const d = W / 120;
+  const landmarks = svg.append("g").attr("class", "gm-landmarks").selectAll("g").data(M.landmarks).join("g");
+  landmarks.append("path").attr("d", `M0,${-d}L${d},0L0,${d}L${-d},0Z`).attr("stroke-width", W / 900);
+  landmarks.append("text").attr("x", 1.6 * d).attr("dominant-baseline", "middle")
+    .attr("font-size", W / 66).attr("stroke-width", W / 300).text((l) => l.name);
+
+  wrap.insertBefore(svg.node(), wrap.querySelector(".gm-key"));
+  wrap.append(tip.node());
+  return Object.assign(wrap, {bg, grat, thames, boroughs, shops, labels, landmarks, frame: -1});
+}
+```
+
+```{ojs}
+//| echo: false
+viewof t = {
+  const form = html`<div class="gm-controls">
+    <button type="button" class="btn btn-sm btn-outline-dark gm-play">▶ Play</button>
+    <span class="gm-end">Real London</span>
+    <input type="range" min="0" max="1" step="0.001" value="1" aria-label="Morph from real London to the gravity map">
+    <span class="gm-end">Gravity London</span>
+  </div>`;
+  const btn = form.querySelector("button"), range = form.querySelector("input");
+  form.value = 1;
+  let raf = null;
+  const set = (v) => {
+    form.value = range.value = v;
+    form.dispatchEvent(new Event("input", {bubbles: true}));
+  };
+  const stop = () => { cancelAnimationFrame(raf); raf = null; btn.textContent = "▶ Play"; };
+  range.addEventListener("input", () => { stop(); form.value = +range.value; });
+  btn.onclick = () => {
+    if (raf) return stop();
+    const from = form.value >= 0.999 ? 0 : form.value, dur = 5000 * (1 - from), t0 = performance.now();
+    if (from === 0) set(0);
+    btn.textContent = "❚❚ Pause";
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur), e = p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+      set(from + (1 - from) * e);
+      raf = p < 1 ? requestAnimationFrame(step) : (stop(), null);
+    };
+    raf = requestAnimationFrame(step);
+  };
+  invalidation.then(stop);
+  return form;
+}
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+{
+  const F = data.frames, f = t * (F - 1), i = Math.min(Math.floor(f), F - 2), a = f - i;
+  if (hero.frame !== i) {
+    hero.bg[0].attr("href", M.bg[i]);
+    hero.bg[1].attr("href", M.bg[i + 1]);
+    hero.frame = i;
+  }
+  hero.bg[1].attr("opacity", a);
+  const path = (fr, close) => {
+    const A = fr[i], B = fr[i + 1];
+    let d = "";
+    for (let k = 0; k < A.length; k += 2)
+      d += (k ? "L" : "M") + Math.round(A[k] + (B[k] - A[k]) * a) + "," + Math.round(A[k + 1] + (B[k + 1] - A[k + 1]) * a);
+    return close ? d + "Z" : d;
+  };
+  const at = (fr, k) => fr[i][k] + (fr[i + 1][k] - fr[i][k]) * a;
+  hero.grat.attr("d", (l) => path(l));
+  hero.thames.attr("d", M.thames.map((r) => path(r, true)).join(""));
+  hero.boroughs
+    .each((b) => { b.now = b.ratio[i] + (b.ratio[i + 1] - b.ratio[i]) * a; })
+    .attr("d", (b) => b.rings.map((r) => path(r, true)).join(""));
+  hero.labels.attr("x", (b) => at(b.label, 0)).attr("y", (b) => -at(b.label, 1));
+  hero.landmarks.attr("transform", (l) => `translate(${at(l.xy, 0)},${-at(l.xy, 1)})`);
+  hero.shops.attr("cx", (s) => at(M.shops, 2 * s.k)).attr("cy", (s) => at(M.shops, 2 * s.k + 1));
+}
+```
+
+::: {.gm-scale}
+<span>crushed ×1/12</span><span class="gm-bar"></span><span>×90 inflated</span>
+:::
+
+Press play to watch the real map flow into the gravity map. Every frame is a genuine snapshot of the cartogram flow, not a crossfade. The background shade is the local change in area. Hover over a borough to see how much it has grown or shrunk overall, or over a dot to see which shop it is.
+
+By the end, the **City of London** is about 50 times its real size: a lot of Greggs in a very small borough. Westminster (×4.6) and Tower Hamlets (×3.8) also swell, because their Greggs outnumber the GAIL's. **Kensington and Chelsea** is the only borough that actually shrinks, to 0.6× its real area. The GAIL's corridor running from Camden to Richmond collapses into a thin violet seam, dragging the Thames down to a thread as it passes through.
+
+## The two knobs
+
+The map has two free parameters: how far each shop's pull reaches (σ), and how hard it pulls (A). To see what each does on its own, here is a toy town: a 13 km strip running north to south. Greggs are at the northern end (a lone one, then a pair 1 km apart) and GAIL's at the southern end (a lone one, then a huddle of three 600 m apart), as nature intended.
+
+In each panel, the chart on the left shows $\log \rho$ along the strip, computed live as you move the slider. The strip on the right is the cartogram that results, shaded the same way as the map above, with its grid lines 500 m apart. Its edges are fixed, so any area one shop gains is taken from the rest of the strip. Both sliders start at 0, where the shops have no pull, ρ = 1 everywhere and the strip is the real, undistorted town. Drag them up to switch gravity on.
+
+```{ojs}
+//| echo: false
+//| output: false
+// A plain slider from 0, showing its value as text.
+slider = (max, step, label, fmt) => {
+  const form = html`<div class="gm-slider">
+    <span class="gm-slider-label">${label}</span>
+    <input type="range" min="0" max="${max}" step="${step}" value="0" aria-label="${label}">
+    <output></output>
+  </div>`;
+  const input = form.querySelector("input"), out = form.querySelector("output");
+  const sync = () => { form.value = +input.value; out.textContent = fmt(form.value); };
+  input.addEventListener("input", sync);
+  sync();
+  return form;
+}
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+// Both panels share a north-south axis: same height, same top and bottom padding.
+knob = {
+  const X = toy.x, Y = toy.y, H = 600, PT = 34, PB = 26;
+  const inner = H - PT - PB, SW = Math.round(inner * X / Y) + 24;
+  const gauss = (y, c, s) => s > 0 ? Math.exp(-((y - c) ** 2) / (2 * s * s)) : 0;
+
+  // Toy cartograms were precomputed at slider stops along one knob (the other held at its
+  // default); between stops, blend the two neighbouring cartograms.
+  const along = (key) => toy.cases.filter((c) => key === "sigma" ? c.amp === 2 : c.sigma === 600)
+    .sort((a, b) => a[key] - b[key]);
+  const stops = {sigma: along("sigma"), amp: along("amp")};
+  function caseAt(key, v) {
+    const cs = stops[key];
+    let i = 0;
+    while (i < cs.length - 2 && cs[i + 1][key] <= v) i++;
+    const A = cs[i], B = cs[i + 1], a = Math.max(0, Math.min(1, (v - A[key]) / (B[key] - A[key])));
+    const mix = (p, q) => p.map((x, k) => x + (q[k] - x) * a);
+    return {nodes: mix(A.nodes, B.nodes), shops: mix(A.shops, B.shops)};
+  }
+  const cmap = d3.scaleDiverging([-2.5, 0, 4.5],
+    d3.piecewise(d3.interpolateRgb, ["#000000", "#2a1450", "#0b0b12", "#4a3a10", "#ffcf40"])).clamp(true);
+
+  function profile(sigma, amp) {
+    const rows = d3.range(-Y, Y + 1, 20).map((y) => ({y, v:
+      d3.sum(toy.greggs, ([, c]) => amp * gauss(y, c, sigma)) - d3.sum(toy.gails, ([, c]) => amp * gauss(y, c, sigma))}));
+    const shop = (fill, stroke) => ({x: 0, y: (d) => d[1], r: 4.5, fill, stroke, strokeWidth: 1.5});
+    return Plot.plot({
+      width: 300, height: H, marginTop: PT, marginBottom: PB, marginLeft: 14, marginRight: 14,
+      style: {fontSize: "12px", background: "transparent"},
+      x: {domain: [-7, 4.5], grid: true, axis: "top", label: "log ρ", ticks: [-6, -4, -2, 0, 2, 4]},
+      y: {domain: [-Y, Y], axis: null},
+      marks: [
+        Plot.areaX(rows, {y: "y", x1: 0, x2: (d) => Math.max(0, d.v), fill: "#ffcf40", fillOpacity: 0.45}),
+        Plot.areaX(rows, {y: "y", x1: 0, x2: (d) => Math.min(0, d.v), fill: "#7f5af0", fillOpacity: 0.4}),
+        Plot.ruleX([0], {stroke: "#888"}),
+        Plot.line(rows, {x: "v", y: "y", stroke: "#222", strokeWidth: 1.5}),
+        Plot.dot(toy.greggs, shop("#FDB913", "#00558F")),
+        Plot.dot(toy.gails, shop("#C8102E", "#ffe8e8"))
+      ]
+    });
+  }
+
+  function strip(sigma, amp, c) {
+    const u = toy.unit, nx = toy.nx, ny = toy.ny, x0 = 12;
+    const xs = d3.scaleLinear([-X, X], [x0, SW - x0]);
+    const ys = d3.scaleLinear([-Y, Y], [H - PB, PT]);
+    const P = (i, j) => [xs(c.nodes[2 * (j * nx + i)] * u), ys(c.nodes[2 * (j * nx + i) + 1] * u)];
+    const svg = d3.create("svg").attr("viewBox", [0, 0, SW, H]).attr("class", "gm-toy")
+      .attr("role", "img").attr("aria-label", `Toy cartogram with σ = ${sigma} m and A = ${amp}`);
+    svg.append("clipPath").attr("id", "gm-toy-clip").append("rect")
+      .attr("x", x0).attr("y", PT).attr("width", SW - 2 * x0).attr("height", inner);
+    const g = svg.append("g").attr("clip-path", "url(#gm-toy-clip)");
+    g.append("rect").attr("x", x0).attr("y", PT).attr("width", SW - 2 * x0).attr("height", inner).attr("fill", "#0b0b12");
+    const cell0 = (xs(toy.step) - xs(0)) * (ys(0) - ys(toy.step));
+    const cells = [];
+    for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+      const q = [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)];
+      cells.push({q, v: Math.log(Math.abs(d3.polygonArea(q)) / cell0)});
+    }
+    g.append("g").selectAll("path").data(cells).join("path")
+      .attr("d", (d) => "M" + d.q.join("L") + "Z")
+      .attr("fill", (d) => cmap(d.v)).attr("stroke", (d) => cmap(d.v)).attr("stroke-width", 0.4);
+    const line = d3.line(), k500 = Math.round(500 / toy.step);
+    for (let j = 0; j < ny; j += k500) g.append("path").attr("class", "gm-toy-grid").attr("d", line(d3.range(nx).map((i) => P(i, j))));
+    for (let i = 0; i < nx; i += k500) g.append("path").attr("class", "gm-toy-grid").attr("d", line(d3.range(ny).map((j) => P(i, j))));
+    const n = toy.greggs.length;
+    g.append("g").selectAll("circle").data(d3.range(n + toy.gails.length)).join("circle")
+      .attr("cx", (k) => xs(c.shops[2 * k] * u)).attr("cy", (k) => ys(c.shops[2 * k + 1] * u))
+      .attr("r", 4.5).attr("class", (k) => k < n ? "gm-greggs" : "gm-gails");
+    svg.append("text").attr("class", "gm-toy-ns").attr("x", SW / 2).attr("y", PT - 12).text("North");
+    svg.append("text").attr("class", "gm-toy-ns").attr("x", SW / 2).attr("y", H - 6).text("South");
+    const km = xs(1000) - xs(0), bx = SW - x0 - 8;
+    svg.append("line").attr("x1", bx - km).attr("x2", bx).attr("y1", H - PB - 10).attr("y2", H - PB - 10)
+      .attr("stroke", "#e0e0f0").attr("stroke-width", 2);
+    svg.append("text").attr("class", "gm-toy-label").attr("x", bx - km / 2).attr("y", H - PB - 16).text("1 km");
+    return svg.node();
+  }
+
+  return (key, v) => {
+    const sigma = key === "sigma" ? v : 600, amp = key === "amp" ? v : 2;
+    return html`<div class="gm-knob">${profile(sigma, amp)}${strip(sigma, amp, caseAt(key, v))}</div>`;
+  };
+}
+```
+
+### Reach, σ
+
+```{ojs}
+//| echo: false
+viewof sigma = slider(1200, 10, "Reach σ", (v) => `${v} m`)
+```
+
+```{ojs}
+//| echo: false
+knob("sigma", sigma)
+```
+
+This slider holds A at 2. σ is the softening length: the distance over which a shop's pull fades. Two equal bumps merge into a single peak once they are closer than 2σ. So the Greggs pair, 1 km apart, shows two separate bubbles below σ = 500 m and fuses into one dome above it. The GAIL's huddle goes the same way, from three pinpricks to one deep well. A wider bump also moves more area in total, roughly in proportion to σ², so the whole map distorts more as σ grows.
+
+### Strength, A
+
+```{ojs}
+//| echo: false
+viewof amp = slider(3, 0.05, "Strength A", (v) => v.toFixed(2))
+```
+
+```{ojs}
+//| echo: false
+knob("amp", amp)
+```
+
+This slider holds σ at 600 m. A is the height of each bump in $\log \rho$, so a lone shop scales the density at its centre by $e^A$. That is 2.7× at A = 1, 7.4× at A = 2 and 20× at A = 3: inflated for a Greggs, crushed for a GAIL's. Because bumps add in log space, overlapping shops multiply. At the centre of the GAIL's huddle $\log \rho \approx -2.2A$, so it is crushed about 80× at A = 2 and over 700× at A = 3. That compounding is why the real GAIL's corridor through west London collapses into a filament.
+
+## How it's made
+
+The map turns shop locations into a curved metric, then finds a flat map whose areas match it. The pipeline has four steps, and steps 2 and 3 do the heavy lifting:
+
+1. Build a conformal metric from the shops.
+2. Accept that a curved surface can't be flattened, so preserve area instead of distance.
+3. Find that area-preserving map with the Gastner–Newman diffusion cartogram.
+4. Warp the roads, boundaries and grid through it and shade by area change.
+
+### 1. A metric that says how much space each place is worth
+
+Start with ordinary flat London and stretch it by a position-dependent factor:
+
+$$
+ds^2 = \Omega(\mathbf{x})^2 \,(dx^2 + dy^2)
+$$
+
+This is a *conformal* metric. It scales lengths equally in all directions at each point, so angles are preserved and only size changes. A small patch of area $dA$ gets a "true" area of $\Omega^2\,dA$. So $\rho = \Omega^2$ is the quantity that matters: how much map each square metre deserves.
+
+Each shop adds a Gaussian bump to $\log \rho$:
+
+$$
+\log \rho = \sum_{\text{Greggs}} A\, e^{-r^2/2\sigma^2} \; - \sum_{\text{GAIL's}} A\, e^{-r^2/2\sigma^2}
+$$
+
+Working in log space has three consequences:
+
+- **Effects multiply.** $\rho$ is a product of factors $e^{\pm A K}$, so it stays positive. With $A = 2$, a lone Greggs makes its centre $e^2 \approx 7.4\times$ bigger and a lone GAIL's shrinks its centre to $e^{-2} \approx 0.14\times$.
+- **Opposite shops cancel exactly.** A Greggs and a GAIL's on the same spot give $\rho = 1$.
+- **Empty space is neutral.** With no shops, $\rho = 1$. Everything outside the London boundary is also set to 1, a "sea" London can swell into or retreat from.
+
+GAIL's have no true horizons. A lone GAIL's shrinks its patch about 7× and a cluster compounds that, but $\rho$ never reaches zero.
+
+### 2. You can't flatten a curved surface, so preserve area instead
+
+A 2D metric like this is generally curved. Its Gaussian curvature is:
+
+$$
+K = -\frac{\nabla^2 \log \Omega}{\Omega^2}
+$$
+
+By Gauss's *Theorema Egregium*, no flat map can reproduce all of its distances, for the same reason you can't flatten an orange peel without tearing it. Travel-time maps hit the same wall, and are usually exact only for distances from a single centre.
+
+So the code gives up on distances and keeps areas. It finds a flat map in which every region's drawn area is proportional to its true area $\int \rho\, dA$, which is what a *cartogram* is. Many maps satisfy that, so a rule is needed to pick one, and the rule here is diffusion.
+
+On the curvature itself: at a Greggs centre $K$ is positive, a dome. Beyond $r \approx \sqrt{2}\,\sigma$ it turns negative in a saddle-shaped skirt. Gauss–Bonnet makes the total $\int K\, dA$ of a compact bump zero, so every dome comes with its own saddle ring. The code never computes $K$; it is only a way to describe the shapes.
+
+### 3. The Gastner–Newman diffusion trick
+
+Treat $\rho$ as the density of a gas spread over the map, and let it diffuse until it is uniform:
+
+$$
+\frac{\partial \rho}{\partial t} = \nabla^2 \rho
+$$
+
+The flux is $\mathbf{J} = -\nabla\rho$, so the gas moves with velocity:
+
+$$
+\mathbf{v} = \frac{\mathbf{J}}{\rho} = -\frac{\nabla \rho}{\rho} = -\nabla \log \rho
+$$
+
+Every map point is carried along with the gas. Gas is conserved, since $\partial_t \rho + \nabla\cdot(\rho \mathbf{v}) = 0$ is just the diffusion equation rewritten. So the gas inside any moving region never changes. At the end the density is uniform, so each region's final area is proportional to its starting gas, which is its true area $\int \rho\, dA$. Smoothness comes free, because diffusion smooths everything.
+
+This is where the source/sink language is literal. Since $\mathbf{v} = -\nabla \log \rho$, points flow away from the peaks of $\log \rho$ (Greggs) and into its troughs (GAIL's). The slider in the interactive map above walks along exactly this flow.
+
+In the code:
+
+- **The density at any time.** The box has reflecting walls, so $\rho(t)$ has an exact solution: a cosine transform (DCT), damp each mode by $e^{-k^2 t}$, then transform back. That is the `rho_at` method, so the PDE is never time-stepped.
+- **Moving the points.** Grid points are advected with a second-order Runge–Kutta step on log-spaced times. Most of the motion happens early, while gradients are steep.
+
+### 4. Drawing it
+
+- **The warp.** The advected grid becomes a smooth function from the old $(x, y)$ to the new $(x', y')$. Roads, borough boundaries, the Thames and the background graticule are densified, so straight segments can bend, then pushed through it.
+- **The background colour.** It is $\log \det J$, where $J$ is the Jacobian of the warp. $\det J$ is the local area magnification and in theory equals $\rho/\bar\rho$, with $\bar\rho$ the mean density of the whole box. So the gold and violet shading is the input density read back off the finished map, a check that the cartogram did its job.
+
+One consequence of $\bar\rho$: if Greggs dominate, $\bar\rho > 1$ and everything is scaled down by $1/\bar\rho$. Shop-free London and the surrounding sea shrink slightly, but by the same factor. Empty London therefore stays at the scale of its surroundings, and only the shops distort anything.
+
+### The two knobs, physically
+
+| Knob | Flag | What it controls | Effect |
+|---|---|---|---|
+| Softening length $\sigma$ | `--sigma` (m) | How far each shop's influence reaches | About 400 m gives each shop its own bubble; about 900 m merges them into neighbourhood-scale wells and domes |
+| Mass $A$ | `--amp` | How strong each shop is | $e^A$ is the peak magnification; $n$ GAIL's within about $\sigma$ of each other crush their area by roughly $e^{-nA}$ |
+
+The $e^{-nA}$ compounding is why the GAIL's corridor through west London collapses into a thin filament.
+
+## Data
+
+- **Shops** come from [OpenStreetMap](https://www.openstreetmap.org/copyright), matched on name, brand and operator so that branches without a `brand` tag are still found. Non-shops are excluded, such as the Greggs distribution centre in Enfield.
+- OpenStreetMap was missing about 30 Greggs, mostly petrol-station and supermarket concessions. These were added from the Food Standards Agency's [food hygiene ratings register](https://ratings.food.gov.uk/), which lists every registered food outlet. GAIL's mostly registers under its company name, so its 99 branches come from OpenStreetMap alone.
+- **Boroughs, roads and the Thames** are also from OpenStreetMap. Map data © OpenStreetMap contributors, ODbL.
+
+```{=html}
+<style>
+.gm-hero { position: relative; background: #0b0b12; border-radius: 6px; padding: 6px; }
+.gm-title { color: #e0e0f0; font-family: "Charter", "Georgia", serif; font-size: 1.15rem; text-align: center; padding: .3rem 0 0; }
+.gm-map { width: 100%; height: auto; display: block; }
+.gm-key { position: absolute; left: 14px; bottom: 12px; color: #e0e0f0; font-size: .72rem; line-height: 1.5; pointer-events: none; }
+.gm-key span { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: .45rem; vertical-align: 0; }
+.gm-k-greggs { background: #FDB913; border: 1.5px solid #00558F; }
+.gm-k-gails { background: #C8102E; border: 1.5px solid #ffe8e8; }
+.gm-grat path { fill: none; stroke: #3a3a55; stroke-width: .5px; vector-effect: non-scaling-stroke; }
+.gm-thames { fill: #2b6fb0; fill-opacity: .9; stroke: #8cc8ff; stroke-width: .6px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.gm-borough { fill: transparent; stroke: #d8d8ea; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.gm-borough:hover { stroke: #fff; stroke-width: 2.5px; }
+.gm-greggs { fill: #FDB913; stroke: #00558F; stroke-width: .8px; vector-effect: non-scaling-stroke; }
+.gm-gails { fill: #C8102E; stroke: #ffe8e8; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.gm-hero .gm-greggs:hover, .gm-hero .gm-gails:hover { stroke: #fff; }
+.gm-labels text { fill: #fff; font-weight: 700; font-family: "Charter", "Georgia", serif; pointer-events: none;
+  stroke: #0b0b12; stroke-linejoin: round; paint-order: stroke; }
+.gm-landmarks path { fill: #fff; stroke: #0b0b12; }
+.gm-landmarks text { fill: #9fe3ff; font-style: italic; font-weight: 700; font-family: "Charter", "Georgia", serif;
+  stroke: #0b0b12; stroke-linejoin: round; paint-order: stroke; }
+.gm-landmarks { pointer-events: none; }
+.gm-tip { position: absolute; pointer-events: none; background: rgba(20, 20, 32, .92); color: #f0f0ff;
+  padding: .3rem .5rem; border-radius: 4px; font-size: .8rem; line-height: 1.3; transition: opacity .1s; }
+.gm-controls { display: flex; align-items: center; gap: .6rem; margin: .6rem 0 .3rem; font-size: .9rem; }
+.gm-controls input[type=range] { flex: 1; accent-color: #c99a1a; }
+.gm-controls .gm-end { color: #666; white-space: nowrap; }
+.gm-controls .gm-play { min-width: 5.5rem; }
+.gm-scale { display: flex; align-items: center; gap: .5rem; font-size: .75rem; color: #555; margin: .2rem 0 1rem; }
+.gm-scale p { display: contents; }
+.gm-bar { flex: 0 0 180px; height: 10px; border-radius: 2px;
+  background: linear-gradient(to right, #000 0%, #2a1450 17.9%, #0b0b12 35.7%, #4a3a10 67.9%, #ffcf40 100%); }
+.gm-knob { display: flex; justify-content: center; align-items: flex-start; gap: 1.2rem; margin: .4rem 0 .8rem; }
+.gm-knob svg { height: min(600px, 110vw); width: auto; display: block; }
+.gm-toy-ns { fill: #555; font-size: 12px; text-anchor: middle; letter-spacing: .08em; text-transform: uppercase; }
+.gm-slider { display: flex; align-items: center; gap: .7rem; margin: .5rem 0 .2rem; font-size: .9rem; }
+.gm-slider input[type=range] { flex: 0 1 260px; accent-color: #c99a1a; }
+.gm-slider output { min-width: 4rem; font-variant-numeric: tabular-nums; font-weight: 600; }
+.gm-toy-grid { fill: none; stroke: #5a5a80; stroke-width: .7; }
+.gm-toy .gm-greggs, .gm-toy .gm-gails { vector-effect: none; }
+.gm-toy-label { fill: #e0e0f0; font-size: 11px; text-anchor: middle; }
+@media (max-width: 600px) { .gm-controls .gm-end { display: none; } .gm-key { font-size: .62rem; } }
+</style>
+```
