@@ -1,10 +1,10 @@
 [
   {
-    "objectID": "projects/index.html",
-    "href": "projects/index.html",
-    "title": "AI Safety Projects",
+    "objectID": "projects/how-well-can-llms-hide-their-thoughts/index.html",
+    "href": "projects/how-well-can-llms-hide-their-thoughts/index.html",
+    "title": "How well can LLMs hide their thoughts from Probes?",
     "section": "",
-    "text": "Interactive experiments and code visualizations.\n\n\n\n\n\n\n\n\n\n\n\n\nHow well can LLMs hide their thoughts from Probes?\n\n\nLinear probes are a promising way to interpret the working of LLMs. They have importantly been shown to allow fast and affordable monitoring of harmful behaviours and as a…\n\n\n\n\n\n\n\n\n\n\nNo matching items"
+    "text": "Linear probes are a promising way to interpret the working of LLMs. They have importantly been shown to allow fast and affordable monitoring of harmful behaviours and as a result are currently a popular technique among safety researchers.\n\n\n\nHigh level diagram of Linear Probes\n\n\nHowever, recent papers suggest that this might be fragile:\n\nObfuscated Activations Bypass LLM Latent-Space Defenses, showed that injecting obfuscating tokens evades the probes.\nNeural Chameleons, showed that with a suitable loss term during training models can be triggered to evades the probes.\nRL-OBFUSCATION, showed that the models can learn to evade probes via reinforcement learning.\n\nWe want to build on this work and answer:\nWhat types of models do we get from Adversarial Obfuscation Training, and are some defences better for dealing with this?\nSome research directions we might take:\n\nDo we get qualitatively different policies from RL Obfuscation when training on other datasets (eg: Dolus Chat)\nInterpret Obfuscated Activations and neural chameleons\nTry defences on backdoored models from RL Obfuscation"
   },
   {
     "objectID": "blog/posts/residual-stream/index.html",
@@ -70,10 +70,10 @@
     "text": "Documenting my learning of AI Safety.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe Residual Stream\n\n\n\nmechanistic interpretability\n\nresidual stream\n\nlinear probes\n\n\n\n\n\n\n\n\n\nFeb 10, 2026\n\n\n\n\n\nNo matching items"
   },
   {
-    "objectID": "projects/how-well-can-llms-hide-their-thoughts.html",
-    "href": "projects/how-well-can-llms-hide-their-thoughts.html",
-    "title": "How well can LLMs hide their thoughts from Probes?",
+    "objectID": "projects/index.html",
+    "href": "projects/index.html",
+    "title": "AI Safety Projects",
     "section": "",
-    "text": "Linear probes are a promising way to interpret the working of LLMs. They have importantly been shown to allow fast and affordable monitoring of harmful behaviours and as a result are currently a popular technique among safety researchers.\n\n\n\nHigh level diagram of Linear Probes\n\n\nHowever, recent papers suggest that this might be fragile:\n\nObfuscated Activations Bypass LLM Latent-Space Defenses, showed that injecting obfuscating tokens evades the probes.\nNeural Chameleons, showed that with a suitable loss term during training models can be triggered to evades the probes.\nRL-OBFUSCATION, showed that the models can learn to evade probes via reinforcement learning.\n\nWe want to build on this work and answer:\nWhat types of models do we get from Adversarial Obfuscation Training, and are some defences better for dealing with this?\nSome research directions we might take:\n\nDo we get qualitatively different policies from RL Obfuscation when training on other datasets (eg: Dolus Chat)\nInterpret Obfuscated Activations and neural chameleons\nTry defences on backdoored models from RL Obfuscation"
+    "text": "Interactive experiments and code visualizations.\n\n\n\n\n\n\n\n\n\n\n\n\nHow well can LLMs hide their thoughts from Probes?\n\n\nLinear probes are a promising way to interpret the working of LLMs. They have importantly been shown to allow fast and affordable monitoring of harmful behaviours and as a…\n\n\n\n\n\n\n\n\n\n\nNo matching items"
   }
 ]
