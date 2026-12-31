@@ -1,0 +1,258 @@
+---
+title: "How can a triangle tell us where to cut a cake?"
+description: "Three friends, two knives and one cake. A walk through a house full of oddly numbered rooms proves that there is always a way to cut it without envy."
+date: "2026-12-31"
+categories: [maths, fair division, interactive]
+image: images/puzzle.svg
+image-alt: "A rectangular layer cake on a wooden board with two kitchen knives resting across it"
+bibliography: ../../../assets/references.bib
+resources:
+  - "*.js"
+format:
+  html:
+    html-math-method: mathml # readable without scripts or a CDN
+    css: style.css
+    grid:
+      content-mode: full # room for the figures beside the contents list
+---
+
+I have always found one of the most satisfying pieces of practical mathematics to be "I'll cut, you choose", when it comes to sharing food between two people. This simple trick forces the cutter to make the pieces equal in their own eyes, so that neither person can logically be dissatisfied.
+
+It turns out that the principle can be extended not just to more people, but also to different preferences, such as for a cake with toppings. In this blog post we visualise a nice exposition of this idea and explain the proof behind it.
+
+Here is the puzzle. Three friends all want the chocolate end of a cake. Can we make two cuts so that each friend is happy to keep the piece they receive?
+
+The cake is 12 cm long. The first 3 cm have chocolate icing and the rest is vanilla. Drag the knives and see what you think.
+
+::: {.cake-figure data-figure="puzzle"}
+![](images/puzzle.svg){fig-alt="A rectangular cake on a wooden board above a ruler from 0 to 12 cm. The first 3 cm have dark chocolate icing and the rest is vanilla. Two kitchen knives cut it at 3 cm and 7.5 cm, making pieces 1, 2 and 3 from left to right."}
+
+::: {.cake-caption}
+You can drag a knife by its blade or its handle, use the arrow keys, or type a position.
+:::
+:::
+
+If everyone grabs for the same piece, the cuts were no good. We want a division where each person values their own piece at least as highly as either of the others. That is called an **envy-free** division. Ties count: if you like two pieces equally and get one of them, you have nothing to envy.
+
+You could hunt for good cuts by trial and error. But how would you know that some exist, for *any* three friends, however odd their tastes? The proof below was worked out by Forest Simmons and written up in a lovely paper by Francis Su [@Rental-Harmony]. It uses a triangle, a lot of doors, and the difference between odd and even numbers.
+
+## Two knives, one point
+
+Call the knife positions $p$ and $q$, measured in centimetres from the left. The three pieces then have widths
+
+$$
+x_1 = p, \qquad x_2 = q - p, \qquad x_3 = 12 - q,
+$$
+
+which always add up to 12. A set of three widths with a fixed total can be drawn as a single point in a triangle. At corner $V_1$, piece 1 is the entire cake. The closer the point is to $V_1$, the bigger piece 1 becomes, and the same goes for the other two corners.
+
+Move either knife and watch the dot. Then drag the dot and watch the knives. Before you press a button, try to **predict what happens when the dot slides straight to the right**.
+
+::: {.cake-figure data-figure="knives"}
+![](images/knives.svg){fig-alt="Left: the cake with knives at 4 and 8 cm, giving three pieces 4 cm wide. Right: an equilateral triangle with corners V1, V2 and V3 and a gold dot exactly in the middle."}
+
+::: {.cake-caption}
+The dot and the knives are two views of the same cuts. Widths of (4, 4, 4) put the dot in the centre of the triangle.
+:::
+:::
+
+Sliding to the right keeps the dot at the same height, and height measures piece 3. So piece 3 stays fixed, piece 1 shrinks, and piece 2 grows by the same amount. Only the first knife moves.
+
+It is worth looking at the bottom edge too. A dot there has no height at all, so $x_3 = 0$: the second knife has reached the end of the cake, and piece 3 is empty. With widths of (6, 6, 0), two people get half a cake each and somebody gets a plate.
+
+The important idea is that **every point is a proposal for the whole cake**. Hunting for good cuts now means hunting for a good point in a triangle.
+
+## Ask one person at each point
+
+There are infinitely many proposals, so let's start with a sample. What happens if the knives can stop only every 2 cm?
+
+We get a grid of 28 dots. Each dot is a **vertex**, which is one sampled proposal. Three neighbouring dots make an **elementary triangle**, which is three proposals that differ only slightly.
+
+Now give each vertex two jobs. First, it has an **owner**. We hand the vertices to Alice, Betty and Charlie in a repeating pattern, so that every little triangle has one vertex belonging to each of them. Second, it has an **answer**. We show the owner that one proposal and ask, "Which piece would you like?" Then we write down 1, 2 or 3.
+
+::: {.cake-figure data-figure="layers"}
+![](images/layers.svg){fig-alt="Three copies of the triangle with a grid of 28 vertices. The first shows bare dots. The second shows owners A, B and C in a repeating pattern, with circles, squares and diamonds. The third shows answers: 1s fill the lower left, 2s the lower right and 3s the top."}
+
+::: {.cake-caption}
+Work from left to right through the buttons, then select any vertex to see its cuts. Picking a spot between samples snaps to the nearest one. In "Both", B·2 means Betty chose piece 2.
+:::
+:::
+
+To have some answers to draw, I had to invent some tastes. In this example all three friends score chocolate at 2 points per centimetre and vanilla at 1. The stretch from the left end up to $t$ cm is worth
+
+$$
+F(t) = t + \min(t, 3)
+$$
+
+points, so the whole cake is worth 15 and the pieces are worth $F(p)$, $F(q) - F(p)$ and $15 - F(q)$. If there is a tie, we write down the lowest-numbered favourite, but remember that the others are just as good.
+
+The scores are only there to simulate answers. **The proof never uses them.** It only needs people who can point at a piece.
+
+### Three answers, but three different cakes
+
+One little triangle stands out: its corners have three different answers.
+
+::: {.cake-figure data-figure="three"}
+![](images/three.svg){fig-alt="The grid with one small triangle highlighted near the middle, and the three cakes it stands for. Alice, asked about widths 4, 4, 4, picks piece 1. Betty, asked about 2, 6, 4, picks piece 2. Charlie, asked about 2, 4, 6, picks piece 3."}
+
+::: {.cake-caption}
+Select the highlighted triangle to line up its three cuts on one ruler.
+:::
+:::
+
+| Person | Widths (cm) | Knives (cm) | Scores | Answer |
+|---|---|---|---|---|
+| Alice | (4, 4, 4) | 4 and 8 | (7, 4, 4) | 1 |
+| Betty | (2, 6, 4) | 2 and 8 | (4, 7, 4) | 2 |
+| Charlie | (2, 4, 6) | 2 and 6 | (4, 5, 6) | 3 |
+
+It is tempting to say we're done: Alice wants 1, Betty wants 2, Charlie wants 3. But they were asked about three *different* cakes. If we served Alice's cut, at 4 and 8 cm, all three friends would want piece 1.
+
+So a triangle like this is a near miss. Its three proposals are close together, but we need a single one. We'll have to answer two questions:
+
+1. Must there always be a triangle with answers 1, 2 and 3?
+2. If so, how do we turn three nearby cuts into one?
+
+## What happens at the edges
+
+We need one fact about our friends: they are **hungry**. Anyone would prefer a piece with some cake to an empty one.
+
+::: {.cake-figure data-figure="boundary"}
+![](images/boundary.svg){fig-alt="The triangle with answers shown around its boundary. The bottom side has only 1s and 2s, the right side only 2s and 3s, and the left side only 1s and 3s."}
+
+::: {.cake-caption}
+Pick a side, look at the cake, and rule out one of the three answers.
+:::
+:::
+
+On the bottom side piece 3 is empty, so the only possible answers are 1 and 2. On the right side piece 1 is empty, leaving 2 and 3. On the left side piece 2 is empty, leaving 1 and 3. At a corner, one piece is the entire cake, so the answer is forced: $V_1$ says 1, $V_2$ says 2 and $V_3$ says 3.
+
+Inside the triangle, anything goes. Even so, these edge rules are enough for a remarkable fact.
+
+::: {.callout-note}
+## Sperner's lemma for triangles
+
+Divide a triangle into little triangles and label every vertex 1, 2 or 3. Suppose the three main corners have different labels, and each vertex on a side has the label of one of that side's two ends. Then the number of little triangles with all three labels is **odd**. In particular, there is at least one.
+:::
+
+### A way to search
+
+How could we prove it? We're hunting for a little triangle with a 1, a 2 and a 3. Suppose we can already see a side marked 1 and 2. How much of our search is left?
+
+Just one corner. If it says 3, we've found our triangle. If it repeats 1 or 2, look at the other two sides. Exactly one of them has a 1 and a 2 again. That gives us somewhere to go next.
+
+So our rule will be: *move from triangle to triangle, crossing only sides marked 1 and 2.* There is nothing special about that pair, and by symmetry 1 and 3 or 2 and 3 would work too. We choose 1 and 2 because they give us two of the three labels we need, and because we know where to start looking. The bottom edge runs from a 1 to a 2, so somewhere along it the label has to change.
+
+This is a search strategy that we chose. It puts no extra condition on what anybody likes.
+
+## A house full of doors
+
+::: {.cake-break}
+Let's put the cake and knives aside for a moment. Keep the numbered triangle exactly where it is. Imagine you're now looking down at a floor plan. Each little triangle is a room. We'll put a door in every wall whose ends say 1 and 2. **Can we walk to a room that has all three numbers?**
+:::
+
+Start with one room. We've just come in through the door at the bottom, between a 1 and a 2. Choose the number in the third corner, then guess how many other doors there are.
+
+::: {.cake-figure data-figure="room"}
+![](images/room.svg){fig-alt="Three floor plans of a triangular room, each entered through a door in the bottom wall between corners 1 and 2. If the third corner is 1, there is a second door in the right wall. If it is 2, there is a second door in the left wall. If it is 3, there are no other doors."}
+
+::: {.cake-caption}
+Seen from above. Each door has a gap in the wall, a leaf on a hinge, and a dashed arc showing how it swings.
+:::
+:::
+
+| Third corner | Total doors | Ways on | What happens |
+|:-:|:-:|:-:|---|
+| 1 | 2 | 1 | Continue through the side joining 2 and the new 1 |
+| 2 | 2 | 1 | Continue through the side joining 1 and the new 2 |
+| 3 | 1 | 0 | Stop: this room has all three numbers |
+
+You never have to make a decision. Each room either sends you on through a single door, or it is the room you wanted. Now try the whole house. The numbers are exactly the ones our friends gave us on the 2 cm grid.
+
+::: {.cake-figure data-figure="walk"}
+![](images/walk.svg){fig-alt="Floor plan of 36 triangular rooms. A trail enters by the only outside door, in the bottom wall, passes through the middle of one doorway after another, and ends in the fifth room, whose corners are 1, 2 and 3."}
+
+::: {.cake-caption}
+A solid arrow marks the door you came in by, and a hollow arrow marks the way on. (These rooms are just a picture for the proof.)
+:::
+:::
+
+### Why the walk has to work
+
+**There is an odd number of ways in.** An outside door needs a 1 and a 2 at its ends. The left side has no 2s and the right side has no 1s, so outside doors can only be on the bottom. Walk along the bottom from $V_1$ to $V_2$. You start at a 1 and finish at a 2, so the number of times the label switches must be odd. Each switch is a door.
+
+**You can't get lost.** Every room has zero, one or two doors, as we've just seen, so your path never branches. Could you go round in circles? To join your own trail you'd have to enter a room you'd already visited, and by a new door. That room would need a third door, which no room has. There are only finitely many rooms, so the walk must end.
+
+**But it might end outside.** A walk stops either in a room with 1, 2 and 3, or when you step through another outside door. The cake grid had only one outside door, so that couldn't happen. Here is a separate house where it can.
+
+::: {.cake-figure data-figure="pairs"}
+![](images/pairs.svg){fig-alt="A smaller floor plan with nine rooms and three outside doors along the bottom. The path from the first door leads back outside through the second. The path from the third door ends in a room with corners 1, 2 and 3."}
+
+::: {.cake-caption}
+An independent example with its own labels, which don't come from the cake. Try all three doors.
+:::
+:::
+
+**Odd beats even.** A walk that leads from one outside door to another uses up two of them, and following it backwards takes you between the same two doors. So these walks sort outside doors into pairs. An odd number of doors can't all be paired up. At least one door must be left over, and the walk from that door has nowhere to end except in a room with 1, 2 and 3. That answers our first question. $\blacksquare$
+
+For the stronger claim, that the *total* number of such rooms is odd, we need to count any we missed. The outside doors that aren't paired lead to an odd number of 1–2–3 rooms. Now suppose there is another one that no outside door leads to. It has exactly one door, so walk out through it. You can't end up outside, or this room could have been reached from there. You must stop in some other 1–2–3 room, which was also missed. So the missed rooms come in pairs. Some doors may also form closed loops, but a loop has no end, so it adds no 1–2–3 rooms. Odd plus even is odd.
+
+## Back at the cake
+
+What have we actually found? The room at the end of our walk is the little triangle from before: Alice at (4, 4, 4), Betty at (2, 6, 4) and Charlie at (2, 4, 6). Three nearby proposals, three different people, three different answers.
+
+Nothing in the argument depended on 2 cm steps, though. We can use a finer grid, ask the same questions, and walk again.
+
+::: {.cake-figure data-figure="resolution"}
+![](images/resolution.svg){fig-alt="The triangle with grid steps of 2, 1, 0.5 and 0.25 cm. In each, one little triangle with answers 1, 2 and 3 is highlighted. It gets smaller as the grid gets finer, while the regions of 1s, 2s and 3s keep the same shape."}
+
+::: {.cake-caption}
+The full triangle always stays the same size. The close-up shows the little triangle we found, with its owners and answers. On fine grids the large numbers name each region.
+:::
+:::
+
+As the steps get smaller, the three cuts squeeze together. At 0.25 cm, nobody would notice the difference between them. But is there an *exact* answer?
+
+### From nearly to exactly
+
+Imagine making the grid finer for ever, and picking one 1–2–3 triangle from each grid. These triangles might jump around, so we can't assume that they home in on anything. We have to be a little more careful.
+
+1. **Some of them do home in on a point.** The big triangle is bounded and includes its edges. An endless list of points in such a shape always contains an endless sub-list that closes in on a single point of the shape. Keep only the triangles on that sub-list.
+2. **All three corners close in on the same point.** The little triangles are shrinking to nothing, so their corners can't stay apart.
+3. **One assignment keeps coming up.** In each triangle, Alice, Betty and Charlie choose three different pieces. There are only six ways to match three people to three pieces, so at least one matching appears infinitely often. Throw away all the other triangles. Now, say, Alice always chooses 1, Betty 2 and Charlie 3.
+4. **Their choices survive in the limit.** Here we need a second assumption. If someone prefers a piece for a whole sequence of cuts closing in on a final one, they still like it at least as much as the others at that final cut. Mathematicians say that the preference sets are *closed*. It means that tastes don't suddenly jump, although a clear favourite may become a tie.
+
+So at that single point Alice is happy with piece 1, Betty with 2 and Charlie with 3, all for the same cuts. An envy-free division exists. $\blacksquare$
+
+Notice what this does and doesn't tell us. It proves that perfect cuts exist. Stopping at a finite grid gives cuts whose *positions* are close together, but it doesn't say in general how much someone might still prefer another piece.
+
+### Serve the cake
+
+For our three chocolate lovers we can find the exact cuts. The cake is worth 15 points, so let's look for three pieces worth 5 each. That needs $F(p) = 5$ and $F(q) = 10$, which gives $p = 2.5$ and $q = 7$.
+
+::: {.cake-figure data-figure="serve"}
+![](images/serve.svg){fig-alt="The cake with knives at 2.5 cm and 7 cm. The pieces are 2.5, 4.5 and 5 cm wide. Piece 1 is all chocolate, piece 2 has a little chocolate, and piece 3 is all vanilla."}
+
+::: {.cake-caption}
+Start with the equal cuts, see who is envious, then apply the exact ones.
+:::
+:::
+
+The widths are (2.5, 4.5, 5) and every piece scores exactly 5. Give Alice piece 1, Betty piece 2 and Charlie piece 3, and each has one of their joint favourites. The chocolate end turned out to be a small piece, which is why nobody minds missing it.
+
+That was easy because the friends agree about everything. If Betty can't stand chocolate and Charlie only wants the icing at the far end, there may be no neat equation to solve. Look back through the proof, though, and you'll see that we never needed them to agree, or even to have scores. Every little triangle had one vertex for each person, and each person answered only for themselves. All we asked was that they are hungry and that their tastes don't jump.
+
+## One last triangle
+
+Su's paper starts from a different problem: three housemates want to split the rent on three unequal bedrooms. Replace widths with room prices that add up to a fixed total, and every point of the triangle becomes a way to share the rent. But now a zero means that a room is *free*, and a free room is one you'd be especially keen to take. The edge rule turns inside out. On the side where room 3 costs nothing, people choose 3, where before they never did. Sperner's lemma doesn't apply directly, so the proof in §7 of the paper [@Rental-Harmony] first swaps the roles of the triangle's corners and sides. After that, we're back to walking through doors.
+
+## References
+
+::: {#refs}
+:::
+
+```{=html}
+<script src="core.js"></script>
+<script src="art.js"></script>
+<script src="figures.js"></script>
+```
