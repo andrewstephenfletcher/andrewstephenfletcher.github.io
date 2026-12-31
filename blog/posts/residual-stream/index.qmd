@@ -3,7 +3,7 @@ title: "The Residual Stream"
 date: "2026-02-10"
 categories: [mechanistic interpretability, residual stream, linear probes]
 draft: False
-bibliography: ../../../references.bib
+bibliography: ../../../assets/references.bib
 ---
 
 This post discusses the residual stream in transformer models and builds

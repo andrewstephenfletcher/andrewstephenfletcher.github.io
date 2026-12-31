@@ -6,10 +6,9 @@ My personal website: a blog about what I'm learning in AI safety, plus side proj
 
 - `index.qmd`: home page
 - `blog/posts/<post-name>/index.qmd`: blog posts, each with its own images and research notebooks
-- `projects/`: project pages
+- `projects/<project-name>/index.qmd`: project pages, each with its own images and data
+- `assets/`: shared styling, profile photo and bibliography
 - `_quarto.yml`: site settings, including the list of pages that get built
-- `styles.css`: styling
-- `references.bib`: shared bibliography
 
 Notebooks are kept next to the posts they support, but are not published on the site.
 

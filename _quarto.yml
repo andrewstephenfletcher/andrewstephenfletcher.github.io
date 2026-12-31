@@ -8,9 +8,10 @@ project:
     - 404.qmd
     - blog/index.qmd
     - blog/posts/*/index.qmd
-    - projects/*.qmd
+    - projects/index.qmd
+    - projects/*/index.qmd
     # Not ready yet: remove this line to publish it.
-    - "!projects/greggs-gravity-map.qmd"
+    - "!projects/greggs-gravity-map/index.qmd"
 
 jupyter: python3
 
@@ -36,7 +37,7 @@ website:
 
 format:
   html:
-    theme: [cosmo, styles.css]
+    theme: [cosmo, assets/styles.css]
     toc: true
     toc-location: left
     code-copy: true
