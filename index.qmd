@@ -2,7 +2,7 @@
 title: "Andrew Stephen Fletcher"
 about:
   template: trestles
-  image: profile.jpg
+  image: assets/profile.jpg
   links:
     - icon: github
       text: GitHub

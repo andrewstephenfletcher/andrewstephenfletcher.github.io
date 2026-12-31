@@ -1,5 +1,7 @@
 ---
 title: "How well can LLMs hide their thoughts from Probes?"
+aliases:
+  - /projects/how-well-can-llms-hide-their-thoughts.html
 description: "Linear probes are a promising way to interpret the working of LLMs. They have importantly been shown to allow fast and affordable monitoring of harmful behaviours and as a result are currently a popular technique among safety researchers.
 
 We want to build on this work and answer:
