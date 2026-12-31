@@ -9,6 +9,7 @@
   {
     "listing": "/blog/index.html",
     "items": [
+      "/blog/posts/cake-cutting/index.html",
       "/blog/posts/residual-stream/index.html"
     ]
   }
