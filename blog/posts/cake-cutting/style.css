@@ -1,0 +1,55 @@
+/* Scoped to the cake-cutting post: everything sits under .cake-figure or .cake-break. */
+.cake-figure { margin: 1.4rem 0 1.6rem; padding: .9rem; border: 1px solid #e4ddcf; border-radius: 8px; background: #fffdf9; container-type: inline-size; }
+.cake-figure > p { margin: 0; }
+.cake-figure img { display: block; width: 100%; height: auto; margin: 0 auto; }
+.cake-figure.cc-ready > p:has(> img), .cake-figure.cc-ready > figure, .cake-figure.cc-ready .quarto-figure { display: none; }
+.cake-figure .cake-caption p { margin: .7rem 0 0; font-size: .86rem; color: #5a544b; line-height: 1.4; }
+.cake-figure .cc-frame svg { display: block; width: 100%; height: auto; overflow: visible; user-select: none; -webkit-user-select: none; }
+.cake-figure .cc-pair { display: grid; gap: .8rem; align-items: center; }
+.cake-figure .cc-pair .cc-frame:nth-child(2) { width: min(100%, 23rem); margin: 0 auto; }
+.cake-figure .cc-solo { max-width: 46rem; margin: 0 auto; }
+.cake-figure .cc-narrow { max-width: 27rem; }
+@media (max-width: 600px) { .cake-figure { margin-inline: -1.7rem; padding: .7rem; } }
+@media (max-width: 600px) { .cake-figure .cc-tick { font-size: 21px; } .cake-figure .cc-head { font-size: 22px; } }
+@container (min-width: 620px) {
+  .cake-figure .cc-pair { grid-template-columns: 8fr 5fr; }
+  .cake-figure .cc-even { grid-template-columns: 1fr 1fr; }
+}
+.cake-figure .cc-handle { cursor: grab; outline: none; }
+.cake-figure .cc-handle, .cake-figure .cc-handle * { touch-action: none; }
+.cake-figure .cc-handle:active { cursor: grabbing; }
+.cake-figure .cc-handle:focus-visible > circle, .cake-figure .cc-dot:focus-visible .cc-ring { stroke: #0b64a0; stroke-width: 4.5; }
+.cake-figure .cc-row { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: .7rem 0 0; font-family: "Charter", "Georgia", serif; }
+.cake-figure [hidden] { display: none; }
+.cake-figure .cc-name { margin-right: .2rem; }
+.cake-figure .cc-btn { min-height: 2.4rem; padding: .25rem .8rem; font: inherit; color: #2b2622; background: #fff; border: 1px solid #a99f8d; border-radius: 6px; cursor: pointer; }
+.cake-figure .cc-btn:hover:not(:disabled) { background: #f6efe0; }
+.cake-figure .cc-btn[aria-pressed="true"], .cake-figure .cc-main { background: #2b2622; color: #fff; border-color: #2b2622; }
+.cake-figure .cc-main:hover:not(:disabled) { background: #4a4139; }
+.cake-figure .cc-btn:disabled { opacity: .45; cursor: default; }
+.cake-figure .cc-btn:focus-visible, .cake-figure .cc-num:focus-visible { outline: 3px solid #0b64a0; outline-offset: 2px; }
+.cake-figure .cc-num { width: 5.4rem; min-height: 2.4rem; padding: .2rem .45rem; font: inherit; border: 1px solid #a99f8d; border-radius: 6px; background: #fff; color: #2b2622; }
+.cake-figure select.cc-num { width: auto; }
+.cake-figure .cc-label { margin-right: .8rem; }
+.cake-figure .cc-say, .cake-figure .cc-read, .cake-figure .cc-note { margin: .7rem 0 0; font-family: "Charter", "Georgia", serif; line-height: 1.45; }
+.cake-figure .cc-say:empty { display: none; }
+.cake-figure .cc-say.cc-good { font-weight: 700; color: #0b5f49; }
+.cake-figure .cc-log { margin: .5rem 0 0; }
+.cake-figure .cc-log:empty { display: none; }
+.cake-figure .cc-table { margin: .8rem 0 0; border-collapse: collapse; font-family: "Charter", "Georgia", serif; }
+.cake-figure .cc-table th, .cake-figure .cc-table td { padding: .3rem .8rem .3rem 0; border-bottom: 1px solid #e4ddcf; text-align: left; font-variant-numeric: tabular-nums; }
+.cake-figure .cc-table tbody th { font-weight: 400; }
+.cake-figure .cc-best td { font-weight: 700; }
+.cake-figure .cc-chip { display: inline-block; min-width: 1.45em; padding: 0 .3em; line-height: 1.45; border-radius: 1em; text-align: center; color: #fff; }
+.cake-figure .cc-p1 { background: #0b64a0; } .cake-figure .cc-p2 { background: #b3470b; } .cake-figure .cc-p3 { background: #0b7056; }
+.cake-break { margin: 2.4rem 0 1.6rem; padding: 1.3rem 1.5rem; border-block: 3px double #3a3733; background: #e9edf0; }
+.cake-break p { margin: 0; font-size: 1.12rem; }
+.cake-figure .cc-found { animation: cc-found .45s ease-out; }
+@keyframes cc-found { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cake-figure .cc-found { animation: none; } }
+@media print {
+  /* On paper, show the finished pictures rather than half-used controls. */
+  .cake-figure .cc-live { display: none; }
+  .cake-figure.cc-ready > p:has(> img) { display: block; }
+  .cake-figure { break-inside: avoid; }
+}
