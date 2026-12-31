@@ -1,18 +1,14 @@
 [
   {
-    "listing": "/blog/index.html",
-    "items": [
-      "/blog/posts/residual-stream/index.html"
-    ]
-  },
-  {
     "listing": "/projects/index.html",
     "items": [
       "/projects/how-well-can-llms-hide-their-thoughts.html"
     ]
   },
   {
-    "listing": "/projects.html",
-    "items": []
+    "listing": "/blog/index.html",
+    "items": [
+      "/blog/posts/residual-stream/index.html"
+    ]
   }
 ]

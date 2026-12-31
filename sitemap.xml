@@ -1,63 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://andrewstephenfletcher.com/notebooks/hf.html</loc>
-    <lastmod>2026-01-30T14:12:39.518Z</lastmod>
-  </url>
-  <url>
-    <loc>https://andrewstephenfletcher.com/blog/index.html</loc>
-    <lastmod>2026-02-10T14:11:58.285Z</lastmod>
+    <loc>https://andrewstephenfletcher.com/projects/index.html</loc>
+    <lastmod>2026-10-16T09:11:41.748Z</lastmod>
   </url>
   <url>
     <loc>https://andrewstephenfletcher.com/blog/posts/residual-stream/index.html</loc>
-    <lastmod>2026-02-15T11:52:05.192Z</lastmod>
+    <lastmod>2026-10-16T09:11:41.704Z</lastmod>
   </url>
   <url>
     <loc>https://andrewstephenfletcher.com/index.html</loc>
-    <lastmod>2026-02-14T17:22:55.562Z</lastmod>
+    <lastmod>2026-10-16T09:11:41.730Z</lastmod>
   </url>
   <url>
-    <loc>https://andrewstephenfletcher.com/docs/blog/posts/residual-stream/residual_stream_animation.html</loc>
-    <lastmod>2026-01-30T09:27:17.631Z</lastmod>
+    <loc>https://andrewstephenfletcher.com/blog/index.html</loc>
+    <lastmod>2026-10-16T09:11:41.703Z</lastmod>
   </url>
   <url>
     <loc>https://andrewstephenfletcher.com/projects/how-well-can-llms-hide-their-thoughts.html</loc>
-    <lastmod>2026-02-15T11:59:08.695Z</lastmod>
-  </url>
-  <url>
-    <loc>https://andrewstephenfletcher.com/posts/event-title/index.html</loc>
-    <lastmod>2026-01-22T11:23:12.658Z</lastmod>
-  </url>
-  <url>
-    <loc>https://andrewstephenfletcher.com/posts/paper-title/index.html</loc>
-    <lastmod>2026-01-22T11:23:12.661Z</lastmod>
-  </url>
-  <url>
-    <loc>https://andrewstephenfletcher.com/posts/news-title/index.html</loc>
-    <lastmod>2026-01-22T11:23:12.658Z</lastmod>
-  </url>
-  <url>
-    <loc>https://andrewstephenfletcher.com/projects/index.html</loc>
-    <lastmod>2026-01-21T17:23:30.509Z</lastmod>
-  </url>
-  <url>
-    <loc>https://andrewstephenfletcher.com/projects.html</loc>
-    <lastmod>2026-01-22T11:23:12.661Z</lastmod>
-  </url>
-  <url>
-    <loc>https://andrewstephenfletcher.com/docs/blog/posts/residual-stream/residual_stream_animation.out.html</loc>
-    <lastmod>2026-01-30T09:29:52.363Z</lastmod>
-  </url>
-  <url>
-    <loc>https://andrewstephenfletcher.com/blog/posts/residual-stream/residual_stream_animation.html</loc>
-    <lastmod>2026-02-11T13:28:51.225Z</lastmod>
-  </url>
-  <url>
-    <loc>https://andrewstephenfletcher.com/blog/posts/residual-stream/logit-lens.html</loc>
-    <lastmod>2026-02-14T17:43:09.867Z</lastmod>
-  </url>
-  <url>
-    <loc>https://andrewstephenfletcher.com/notebooks/Branching model tutorial.html</loc>
-    <lastmod>2026-01-29T14:27:35.111Z</lastmod>
+    <lastmod>2026-10-16T09:11:41.748Z</lastmod>
   </url>
 </urlset>
