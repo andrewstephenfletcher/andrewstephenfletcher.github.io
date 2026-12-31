@@ -1,15 +1,16 @@
 [
   {
+    "listing": "/projects/index.html",
+    "items": [
+      "/projects/how-well-can-llms-hide-their-thoughts/index.html",
+      "/projects/greggs-gravity-map/index.html"
+    ]
+  },
+  {
     "listing": "/blog/index.html",
     "items": [
       "/blog/posts/cake-cutting/index.html",
       "/blog/posts/residual-stream/index.html"
-    ]
-  },
-  {
-    "listing": "/projects/index.html",
-    "items": [
-      "/projects/how-well-can-llms-hide-their-thoughts/index.html"
     ]
   }
 ]
