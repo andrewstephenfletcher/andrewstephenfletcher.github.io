@@ -44,6 +44,9 @@
 .cake-figure .cc-p1 { background: #0b64a0; } .cake-figure .cc-p2 { background: #b3470b; } .cake-figure .cc-p3 { background: #0b7056; }
 .cake-break { margin: 2.4rem 0 1.6rem; padding: 1.3rem 1.5rem; border-block: 3px double #3a3733; background: #e9edf0; }
 .cake-break p { margin: 0; font-size: 1.12rem; }
+.cake-figure .cc-found { animation: cc-found .45s ease-out; }
+@keyframes cc-found { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cake-figure .cc-found { animation: none; } }
 @media print {
   /* On paper, show the finished pictures rather than half-used controls. */
   .cake-figure .cc-live { display: none; }

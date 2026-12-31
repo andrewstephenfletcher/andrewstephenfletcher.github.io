@@ -399,9 +399,15 @@
     for (const w of g.entrances.map((e) => C.walk(g, e))) w.doors.forEach((k, i) => { if (!opens.has(k)) opens.set(k, i < w.rooms.length ? centre(w.rooms[i]) : outside(k)); });
     for (const e of g.edges.values()) {
       const [a, b] = e.ends.map(pos), t = e.outside ? thick * 1.35 : thick;
-      if (e.door) doors.set(e.key, A.doorway(svg, a, b, opens.get(e.key) || centre(e.faces[0]), {thick: t, gap: Math.min(42, side * .42)}));
-      else A.wall(svg, a, b, t);
+      const wall = A.wall(svg, a, b, t);
+      if (e.door) doors.set(e.key, {outside: e.outside, wall, open: A.doorway(svg, a, b, opens.get(e.key) || centre(e.faces[0]), {thick: t, gap: Math.min(42, side * .42)})});
     }
+    // An inside door looks like plain wall until the walker has entered a room beside it.
+    const reveal = (found) => doors.forEach((d, k) => {
+      const seen = d.outside || found.includes(k);
+      d.open.style.display = seen ? "" : "none"; d.wall.style.display = seen ? "none" : "";
+      d.open.setAttribute("class", seen ? "cc-found" : "cc-hidden");
+    });
     const signs = el("g", {}, svg);
     g.vertices.forEach((v) => mark(svg, at(v.w), v, "plan", Math.min(17, side * .19)));
     const walker = el("g", {}, svg);
@@ -423,6 +429,8 @@
         const t = part * 2; pts.length -= t < 1 ? 2 : 1;
         pts.push(A.mix(all[2 * step - (t < 1 ? 2 : 1)], all[2 * step - (t < 1 ? 1 : 0)], t < 1 ? t : t - 1));
       }
+      // Step n brings us into room n, which shows us door n (counting from 0 at the way in).
+      reveal(w.doors.slice(0, part === 1 ? step + 1 : step));
       trail.setAttribute("d", pts.length > 1 ? "M" + pts.map(A.P).join("L") : "");
       const p = pts[pts.length - 1], q = pts[pts.length - 2] || [p[0], p[1] + 1];
       walker.setAttribute("transform", `translate(${p[0]} ${p[1]}) rotate(${Math.atan2(p[1] - q[1], p[0] - q[0]) * 180 / Math.PI})`);
